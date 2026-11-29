@@ -59,3 +59,48 @@ Besides the rubric audit and judge-vs-oncologist agreement, the report tests whe
 1. Open `validation/output/blinding_review.tsv` and check every remaining flagged span.
 2. Open one workbook in Excel and check the layout and drop-downs. Pilot one case and time it (task 3 in #13).
 3. Read the calibration workbook (`calibracao.xlsx`) yourself before the training session.
+
+# Reliability of the LLM judge
+
+Code for the paper's "Reliability of the LLM judge" (Methods, Results, Table `tab:judge_reliability`) and issue #11.
+
+The judge that scored every response in the paper is Gemini 2.5 Flash, called once per (response, criterion) through `AsyncGeminiEvaluator` in `evaluator.py`, with provider-default settings (dynamic reasoning on). The prompt is `GRADER_TEMPLATE`. `build_grader_prompt()` fills it with the case summary, the response and one criterion, which the judge sees with its point value and category. The judge does not see the reference decision, the other criteria or the configuration. `run_eval.py` records the grader settings and the model version the API reports in each eval file (`metrics.grader_settings`, `metrics.grader_model_versions`).
+
+## Pipeline
+
+`evals/` and `.env` are gitignored. When running from another checkout or worktree, set `BCA_DATA_ROOT` to the checkout that has them.
+
+```bash
+# 1. Re-grade a stratified subset (6 cases per stage = 24 cases, seeded; all 27 configurations; 10,179 calls per pass)
+.venv/Scripts/python.exe validation/regrade.py --judge gemini:gemini-2.5-flash --cases-per-stage 6 --repeats 2
+.venv/Scripts/python.exe validation/regrade.py --judge litellm:gpt-5.4-mini-2026-03-17 --cases-per-stage 6 --reasoning-effort medium
+.venv/Scripts/python.exe validation/regrade.py --judge litellm:anthropic/claude-sonnet-5-5 --cases-per-stage 6
+
+# 2. Stability and cross-judge agreement -> validation/results/judge_agreement.json
+.venv/Scripts/python.exe validation/judge_agreement.py
+
+# 3. Every judge vs the oncologist, on the cases shared with the clinician sample -> validation/results/judge_vs_clinician.json
+#    (needs the analyze_review.py output; the paper used --label oncologista_1_parte1_parte2_parcial)
+.venv/Scripts/python.exe validation/judge_vs_clinician.py
+```
+
+`regrade.py` sends each judge the same prompt as the original grading, character for character. It is resumable (pairs already graded are skipped) and stops cleanly when the provider reports exhausted credit. `--dry-run` prints the number of calls and an input-token estimate. The verdicts go to `validation/output/regrades/<judge>/rep<k>.jsonl` (gitignored: the judges' explanations quote patient cases). Only aggregate numbers are written to `validation/results/`.
+
+Runs reported in the paper (November 2026; 40,716 calls, all returned a valid verdict):
+
+| Judge | Settings | Gradings |
+|---|---|---|
+| Gemini 2.5 Flash (`gemini-2.5-flash`) | provider defaults, as in the benchmark | 2 repeats + the original grading |
+| GPT-5.4 mini (`gpt-5.4-mini-2026-03-17`) | reasoning effort medium (the model does not reason by default; the original judge reasoned on every call) | 1 |
+| Claude Sonnet 5.5 (`claude-sonnet-5-5`) | provider defaults (adaptive reasoning, always on); prompt sent as two text blocks split at `# Rubric` so the shared prefix is cached | 1 |
+
+## Where the paper's numbers are
+
+`validation/results/judge_agreement.json`:
+- Repeated grading: `judges.gemini-2.5-flash.stability`. Fleiss' κ, flip rate (overall and by sign), SD of case and configuration scores across gradings and their ratio to the bootstrap SD, and Kendall's τ between the rankings of the repeats.
+- Each judge vs the original grading: `judges.<judge>.cross_judge_vs_original`. Percent agreement, Cohen's κ with 95% CI, and Gwet's AC1, overall, by criterion sign and by category; met-rates; case-score correlations; Kendall's τ between configuration rankings, and per-configuration score differences; self-preference (`self_preference`: the difference between judges in the score gap between Gemini-generated and other responses).
+- The two independent judges vs each other: `pairwise_between_regrade_judges`.
+
+`validation/results/judge_vs_clinician.json`: on the 10 cases (173 criteria) shared by the reliability subset and the oncologist's 35 cases, each grading's agreement with the oncologist (κ and AC1 by criterion sign, with a bootstrap CI for positive criteria), mean case-score difference, and how many of the original judge's false negatives on positive criteria each other judge repeats.
+
+All CIs are 95% percentile intervals from 2,000 bootstrap resamples of cases, with every judgment of a resampled case kept together (seed 2026).
