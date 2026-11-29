@@ -1,3 +1,4 @@
+import sys
 import asyncio
 from dataclasses import asdict
 import os
@@ -209,7 +210,7 @@ class DivideAndConquerPipelineWithFactChecker(Pipeline):
             MCPServerStdio(
                 name="PubMed search",
                 params={
-                    "command": ".venv/Scripts/python.exe",
+                    "command": sys.executable,
                     "args": ["custom_mcps/pubmed_search/server.py"],
                 },
                 cache_tools_list=True,
