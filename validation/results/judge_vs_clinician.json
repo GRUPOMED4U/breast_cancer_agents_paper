@@ -1,0 +1,219 @@
+{
+  "reviewer": "oncologista_1_parte1_parte2_parcial",
+  "n_reviewed_cases": 35,
+  "n_reviewed_criteria": 566,
+  "overlap_cases": [
+    "14",
+    "15",
+    "17",
+    "30",
+    "31",
+    "33",
+    "37",
+    "49",
+    "50",
+    "64"
+  ],
+  "n_overlap_criteria": 173,
+  "n_overlap_positive": 123,
+  "n_overlap_negative": 50,
+  "original_positive_false_negatives": 27,
+  "raters": {
+    "original": {
+      "all": {
+        "n": 173,
+        "pct_agreement": 0.7861271676300579,
+        "cohen_kappa": 0.5796834985882198,
+        "gwet_ac1": 0.5722543352601157,
+        "met_rate_a": 0.5664739884393064,
+        "met_rate_b": 0.43352601156069365,
+        "a_met_b_not": 30,
+        "a_not_b_met": 7
+      },
+      "positive": {
+        "n": 123,
+        "pct_agreement": 0.7723577235772358,
+        "cohen_kappa": 0.51231945624469,
+        "gwet_ac1": 0.5902439024390244,
+        "met_rate_a": 0.7723577235772358,
+        "met_rate_b": 0.5609756097560976,
+        "a_met_b_not": 27,
+        "a_not_b_met": 1,
+        "cohen_kappa_ci": [
+          0.3355031696506784,
+          0.7015261295998342
+        ]
+      },
+      "negative": {
+        "n": 50,
+        "pct_agreement": 0.82,
+        "cohen_kappa": -0.0869565217391306,
+        "gwet_ac1": 0.7847404927050943,
+        "met_rate_a": 0.06,
+        "met_rate_b": 0.12,
+        "a_met_b_not": 3,
+        "a_not_b_met": 6
+      },
+      "mean_score_diff": -0.25615119332885455,
+      "cases_lower": 10,
+      "repeats_original_fn": 27
+    },
+    "claude-sonnet-5-5/rep1": {
+      "all": {
+        "n": 173,
+        "pct_agreement": 0.7861271676300579,
+        "cohen_kappa": 0.5847012262375917,
+        "gwet_ac1": 0.5731670723168739,
+        "met_rate_a": 0.5664739884393064,
+        "met_rate_b": 0.3872832369942196,
+        "a_met_b_not": 34,
+        "a_not_b_met": 3
+      },
+      "positive": {
+        "n": 123,
+        "pct_agreement": 0.7398373983739838,
+        "cohen_kappa": 0.46302864938608457,
+        "gwet_ac1": 0.5228512546975392,
+        "met_rate_a": 0.7723577235772358,
+        "met_rate_b": 0.5284552845528455,
+        "a_met_b_not": 31,
+        "a_not_b_met": 1,
+        "cohen_kappa_ci": [
+          0.3158718980726215,
+          0.6214903256082592
+        ]
+      },
+      "negative": {
+        "n": 50,
+        "pct_agreement": 0.9,
+        "cohen_kappa": -0.050420168067226934,
+        "gwet_ac1": 0.8895027624309393,
+        "met_rate_a": 0.06,
+        "met_rate_b": 0.04,
+        "a_met_b_not": 3,
+        "a_not_b_met": 2
+      },
+      "mean_score_diff": -0.22132408765092423,
+      "cases_lower": 9,
+      "repeats_original_fn": 23
+    },
+    "gemini-2.5-flash/rep1": {
+      "all": {
+        "n": 173,
+        "pct_agreement": 0.7687861271676301,
+        "cohen_kappa": 0.5490093847758082,
+        "gwet_ac1": 0.5379582025772851,
+        "met_rate_a": 0.5664739884393064,
+        "met_rate_b": 0.4046242774566474,
+        "a_met_b_not": 34,
+        "a_not_b_met": 6
+      },
+      "positive": {
+        "n": 123,
+        "pct_agreement": 0.7235772357723578,
+        "cohen_kappa": 0.41884380211228456,
+        "gwet_ac1": 0.4976576576576577,
+        "met_rate_a": 0.7723577235772358,
+        "met_rate_b": 0.5447154471544715,
+        "a_met_b_not": 31,
+        "a_not_b_met": 3,
+        "cohen_kappa_ci": [
+          0.26071957613932023,
+          0.5993648208469055
+        ]
+      },
+      "negative": {
+        "n": 50,
+        "pct_agreement": 0.88,
+        "cohen_kappa": -0.06382978723404253,
+        "gwet_ac1": 0.8647430117222723,
+        "met_rate_a": 0.06,
+        "met_rate_b": 0.06,
+        "a_met_b_not": 3,
+        "a_not_b_met": 3
+      },
+      "mean_score_diff": -0.22779052781301656,
+      "cases_lower": 8,
+      "repeats_original_fn": 25
+    },
+    "gemini-2.5-flash/rep2": {
+      "all": {
+        "n": 173,
+        "pct_agreement": 0.791907514450867,
+        "cohen_kappa": 0.5953216374269006,
+        "gwet_ac1": 0.5844952965508038,
+        "met_rate_a": 0.5664739884393064,
+        "met_rate_b": 0.3930635838150289,
+        "a_met_b_not": 33,
+        "a_not_b_met": 3
+      },
+      "positive": {
+        "n": 123,
+        "pct_agreement": 0.7479674796747967,
+        "cohen_kappa": 0.4750103263114416,
+        "gwet_ac1": 0.5398539793640257,
+        "met_rate_a": 0.7723577235772358,
+        "met_rate_b": 0.5365853658536586,
+        "a_met_b_not": 30,
+        "a_not_b_met": 1,
+        "cohen_kappa_ci": [
+          0.3063852349821306,
+          0.6545510399489334
+        ]
+      },
+      "negative": {
+        "n": 50,
+        "pct_agreement": 0.9,
+        "cohen_kappa": -0.050420168067226934,
+        "gwet_ac1": 0.8895027624309393,
+        "met_rate_a": 0.06,
+        "met_rate_b": 0.04,
+        "a_met_b_not": 3,
+        "a_not_b_met": 2
+      },
+      "mean_score_diff": -0.20986913136838173,
+      "cases_lower": 7,
+      "repeats_original_fn": 26
+    },
+    "gpt-5.4-mini/rep1": {
+      "all": {
+        "n": 173,
+        "pct_agreement": 0.7456647398843931,
+        "cohen_kappa": 0.5112366765121356,
+        "gwet_ac1": 0.495125024872322,
+        "met_rate_a": 0.5664739884393064,
+        "met_rate_b": 0.3468208092485549,
+        "a_met_b_not": 41,
+        "a_not_b_met": 3
+      },
+      "positive": {
+        "n": 123,
+        "pct_agreement": 0.6829268292682927,
+        "cohen_kappa": 0.3849211437363764,
+        "gwet_ac1": 0.4014598540145986,
+        "met_rate_a": 0.7723577235772358,
+        "met_rate_b": 0.4715447154471545,
+        "a_met_b_not": 38,
+        "a_not_b_met": 1,
+        "cohen_kappa_ci": [
+          0.25906278466009075,
+          0.5258402658705118
+        ]
+      },
+      "negative": {
+        "n": 50,
+        "pct_agreement": 0.9,
+        "cohen_kappa": -0.050420168067226934,
+        "gwet_ac1": 0.8895027624309393,
+        "met_rate_a": 0.06,
+        "met_rate_b": 0.04,
+        "a_met_b_not": 3,
+        "a_not_b_met": 2
+      },
+      "mean_score_diff": -0.2742269478813707,
+      "cases_lower": 10,
+      "repeats_original_fn": 24
+    }
+  },
+  "original_fn_missed_by_both_cross_provider": 22
+}

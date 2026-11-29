@@ -173,11 +173,27 @@ Reading, across the three judges (and D):
 
 Proposed text: "To test whether the results depend on the judge, we re-graded a stratified 24-case subset (all 27 configurations; 10,179 criterion judgments) with two judges from other providers that were not among the evaluated models, GPT-5.4 mini (OpenAI) and Claude Sonnet 5.5 (Anthropic), both with reasoning enabled. Criterion-level agreement with the original judge was κ = 0.81 and 0.83 (κ = 0.86 between the two new judges), close to the original judge's agreement with itself on repeated grading (κ = 0.88). Agreement was lowest on negative (penalty) criteria, where the judges differed in how often a penalty applied (3.5%–10.6%). Configuration rankings were largely preserved (Kendall's τ = 0.87 and 0.79). Under all judges, D&C+SA was the best pipeline and the same three configurations ranked highest, whereas the ordering of the remaining pipelines, including zero-shot, depended on the judge. We found no evidence that the Gemini judge favored Gemini-generated responses."
 
+## C × B: every judge vs the oncologist, on the overlap
+
+`judge_vs_clinician.py` reads the clinician analysis (`criteria.csv`, `cases.csv` from `analyze_review.py`, negative-criterion labels already flipped) in the data checkout and compares every grading with the oncologist on the reviewed responses that are also in the re-grade subset. It first checks that the analysis's `judge_met` equals the original verdict in `evals/` for every criterion (0 mismatches). Output: `validation/results/judge_vs_clinician.json`.
+
+Oncologist 1, 35 complete cases (all of part 1 + part of part 2, as of 27 Nov 2026; `--reviewer oncologista_1_parte1_parte2_parcial`). Overlap: 10 cases (14, 15, 17, 30, 31, 33, 37, 49, 50, 64), 173 criteria (123 positive, 50 negative).
+
+| Grading | κ positive (95% CI) | AC1 positive | Negative: agreement / AC1 | Mean score − oncologist | Cases lower | Of the original's 27 positive FNs, also missed |
+|---|---|---|---|---|---|---|
+| Gemini 2.5 Flash, original | 0.51 (0.34–0.70) | 0.59 | 82% / 0.78 | −0.256 | 10/10 | 27 |
+| Gemini 2.5 Flash, rep1 | 0.42 (0.26–0.60) | 0.50 | 88% / 0.86 | −0.228 | 8/10 | 25 |
+| Gemini 2.5 Flash, rep2 | 0.48 (0.31–0.65) | 0.54 | 90% / 0.89 | −0.210 | 7/10 | 26 |
+| GPT-5.4 mini | 0.38 (0.26–0.53) | 0.40 | 90% / 0.89 | −0.274 | 10/10 | 24 |
+| Claude Sonnet 5.5 | 0.46 (0.32–0.62) | 0.52 | 90% / 0.89 | −0.221 | 9/10 | 23 |
+
+22 of the original judge's 27 positive false negatives were also missed by both GPT-5.4 mini and Sonnet 5.5. No judge agrees with the oncologist better than the original one: the conservatism comes from how the criteria are worded, not from the Gemini judge. (On the first 24 cases the overlap was 7 cases / 125 criteria, with the same pattern: κ 0.56 / 0.45 / 0.52 for original / GPT / Sonnet, 14 of 17 FNs shared.)
+
 ## Status vs "Done when" in #11
 - [x] Judge identity, settings and what the judge sees: confirmed from code and data (above)
 - [ ] Protocol text moved into Methods and the Supplement (draft above)
 - [x] D: judge stability (24-case subset, 3 gradings)
 - [x] C, GPT-5.4 mini (24-case subset)
 - [x] C, Claude Sonnet 5.5 (24-case subset)
-- [ ] B: judge–clinician agreement (needs #14)
+- [~] B: judge–clinician agreement — 35 of the oncologist 1 cases so far (`judge_vs_clinician.py` for the judge overlap; main numbers come from `analyze_review.py`, #13/#14)
 - [ ] Response-to-reviewers text
