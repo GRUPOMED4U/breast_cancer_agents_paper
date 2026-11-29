@@ -1,3 +1,4 @@
+import sys
 from dataclasses import dataclass, field
 import asyncio
 from dataclasses import asdict
@@ -320,7 +321,7 @@ class DivideAndConquerPipelineWithSubAgentsAutoSpawning(Pipeline):
             MCPServerStdio(
                 name="PubMed search",
                 params={
-                    "command": ".venv/Scripts/python.exe",
+                    "command": sys.executable,
                     "args": ["custom_mcps/pubmed_search/server.py"],
                 },
                 cache_tools_list=True,

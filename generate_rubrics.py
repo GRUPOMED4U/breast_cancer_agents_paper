@@ -1,3 +1,4 @@
+import sys
 import asyncio
 import os
 from typing import List
@@ -68,7 +69,7 @@ def make_mcp_servers(max_calls_per_minute: int = 600) -> List[MCPServer]:
         MCPServerStdio(
             name="PubMed search",
             params={
-                "command": ".venv/Scripts/python.exe",
+                "command": sys.executable,
                 "args": ["custom_mcps/pubmed_search/server.py"],
             },
             cache_tools_list=True,

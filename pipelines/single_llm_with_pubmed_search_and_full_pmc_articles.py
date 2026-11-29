@@ -1,3 +1,4 @@
+import sys
 from dataclasses import asdict
 from typing import List
 import asyncio
@@ -59,7 +60,7 @@ class SingleLLMWithPubMedSearchAndFullPMCArticlesPipeline(Pipeline):
             MCPServerStdio(
                 name="PubMed search",
                 params={
-                    "command": ".venv/Scripts/python.exe",
+                    "command": sys.executable,
                     "args": ["custom_mcps/pubmed_search/server.py"],
                 },
                 cache_tools_list=True,
