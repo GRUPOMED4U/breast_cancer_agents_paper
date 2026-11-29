@@ -98,6 +98,8 @@ shows how a case becomes a recommendation.
 | [`run_eval_dataset_eda.py`](run_eval_dataset_eda.py) | Descriptive statistics of the benchmark (rubrics per case, per category, per stage) |
 | [`assets/`](assets) | Figures (`.png`) and tables (`.tex`) as they appear in the paper |
 | [`estimated_costs.md`](estimated_costs.md) | Estimated API cost of each pipeline for GPT-5.5 and Claude Opus 4.8 |
+| **Validation** | |
+| [`validation/`](validation) | Checks that the rubrics and the LLM judge can be trusted: the blinded oncologist review and the judge reliability study. See [`validation/README.md`](validation/README.md). Aggregate results are in [`validation/results/`](validation/results); the review workbooks and outputs contain patient data and are git-ignored |
 | **Project** | |
 | [`pyproject.toml`](pyproject.toml), `uv.lock` | Dependencies (Python ≥ 3.12, managed with [uv](https://docs.astral.sh/uv/)) |
 | [`dvc.yaml`](dvc.yaml), `dvc.lock` | DVC pipeline |
@@ -185,7 +187,9 @@ uv run python run_eval.py \
 
 The judge must be a Gemini model, given without the `gemini/` prefix
 (`gemini-2.5-flash` is the default and was used in the paper). Scores are written to
-`evals/<pipeline>/<model>.json`.
+`evals/<pipeline>/<model>.json`, together with the grader settings and the model
+version the API reported. The paper used provider defaults. `--grader-temperature`,
+`--grader-seed` and `--grader-thinking-budget` override them.
 
 **Run everything with DVC:**
 
@@ -212,7 +216,12 @@ single stage, use `uv run dvc repro <stage>`, e.g. `uv run dvc repro generate_ru
    response meets it. A case's score is the points earned divided by the maximum
    positive points. Scores are averaged over cases and clipped to [0, 1], with
    bootstrap uncertainty, and also reported per rubric category and per stage.
-5. **Error analysis.** A breast oncologist manually reviewed a sample of responses
+5. **Validation.** A blinded breast oncologist reviewed the AIRG criteria and graded
+   responses for 35 cases, so the rubrics and the LLM judge could be checked against
+   an expert. The judge was also re-run on a subset (repeated grading, plus two
+   judges from other providers) to measure consistency. Code in
+   [`validation/`](validation).
+6. **Error analysis.** A breast oncologist manually reviewed a sample of responses
    from a top-performing system to describe clinically relevant failure modes.
 
 ## Citation
