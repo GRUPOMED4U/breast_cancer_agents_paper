@@ -5,10 +5,9 @@ judge received (``evaluator.build_grader_prompt``, rebuilt from ``evals/``;
 checked to be byte-identical), one call per pair, so only the judge changes.
 
 Judges are given as ``<backend>:<model>``:
-  gemini:gemini-2.5-flash          google-genai, same request config as evaluator.py
-  gemini:gemini-3.1-pro-preview    (stronger Gemini)
-  litellm:gpt-5.5-2026-04-23       any LiteLLM model id (needs the provider key in .env)
-  litellm:anthropic/claude-opus-4-8
+  gemini:gemini-2.5-flash               google-genai, same request config as evaluator.py
+  litellm:gpt-5.4-mini-2026-03-17       any LiteLLM model id (needs the provider key in .env)
+  litellm:anthropic/claude-sonnet-5-5
 
 Subsets: by default all 72 cases x 27 configurations (~31k calls per judge per
 repeat). ``--cases-per-stage N`` takes a seeded, stage-stratified sample of
@@ -23,9 +22,11 @@ Output (gitignored, contains judge explanations of patient cases):
   one line per verdict: prompt_id, config, criterion_idx, criteria_met (bool or
   null on failure), explanation, model_version, usage, error.
 
-Usage:
-    .venv/Scripts/python.exe validation/regrade.py --judge litellm:gpt-5.5-2026-04-23 --cases-per-stage 6 --dry-run
-    .venv/Scripts/python.exe validation/regrade.py --judge gemini:gemini-2.5-flash --cases-per-stage 6 --repeats 3
+Usage (the runs reported in the paper; 24 cases x 27 configurations each):
+    .venv/Scripts/python.exe validation/regrade.py --judge gemini:gemini-2.5-flash --cases-per-stage 6 --repeats 2
+    .venv/Scripts/python.exe validation/regrade.py --judge litellm:gpt-5.4-mini-2026-03-17 --cases-per-stage 6 --reasoning-effort medium
+    .venv/Scripts/python.exe validation/regrade.py --judge litellm:anthropic/claude-sonnet-5-5 --cases-per-stage 6
+Add --dry-run to see the number of calls and estimated tokens first.
 """
 
 from __future__ import annotations

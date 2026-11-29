@@ -40,13 +40,6 @@ def ensure_output_dir() -> Path:
     return OUTPUT_DIR
 
 
-def response_text(agent_response) -> str:
-    """Multi-agent pipelines store the final answer as {'text': ...}."""
-    if isinstance(agent_response, dict):
-        return agent_response.get("text", "")
-    return agent_response or ""
-
-
 def maybe_literal(value):
     """Eval files store some fields as Python reprs; parse them back."""
     if isinstance(value, str) and value[:1] in "[{":

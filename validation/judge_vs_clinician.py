@@ -1,6 +1,6 @@
 """Judges vs the oncologist on the cases both cover (#11 option C x #14).
 
-The clinician analysis (``analyze_review.py``, parallel work) writes
+The clinician analysis (``analyze_review.py``) writes
 ``criteria.csv`` and ``cases.csv`` per reviewer under
 ``validation/output/analysis/<name>/`` in the data checkout. Negative-criterion
 labels there are already flipped so that ``onc_met_bool`` means "the response
@@ -21,7 +21,7 @@ Output: validation/results/judge_vs_clinician.json (aggregate numbers only).
 
 Usage:
     BCA_DATA_ROOT=<main checkout> python validation/judge_vs_clinician.py \
-        [--reviewer oncologista_1_parte1_parte2_parcial]
+        [--label oncologista_1_parte1_parte2_parcial]
 """
 
 from __future__ import annotations
@@ -29,6 +29,7 @@ from __future__ import annotations
 import argparse
 import collections
 import json
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
@@ -39,16 +40,17 @@ from judge_common import DATA_ROOT, OUTPUT_DIR, RESULTS_DIR, SEED
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--reviewer", default="oncologista_1_parte1_parte2_parcial")
+    ap.add_argument("--label", default="oncologista_1_parte1_parte2_parcial",
+                    help="analyze_review.py --label of the analysis to read (default: the one in the paper)")
     ap.add_argument("--regrades-dir", default=str(OUTPUT_DIR / "regrades"))
     args = ap.parse_args()
 
-    adir = DATA_ROOT / "validation" / "output" / "analysis" / args.reviewer
+    adir = DATA_ROOT / "validation" / "output" / "analysis" / args.label
     crit = pd.read_csv(adir / "criteria.csv", dtype={"prompt_id": str})
     cases = pd.read_csv(adir / "cases.csv", dtype={"prompt_id": str})
     cfg_of = {r.case_code: f"{r.pipeline}::{r.model}" for r in cases.itertuples()}
 
-    g = Grades(__import__("pathlib").Path(args.regrades_dir))
+    g = Grades(Path(args.regrades_dir))
 
     onc: dict = {}
     mismatch = 0
@@ -84,7 +86,7 @@ def main() -> None:
     orig_fn = {k for k in overlap if g.meta[k]["sign"] == "positive" and onc[k] and not g.verdicts[ORIGINAL][k]}
 
     out = {
-        "reviewer": args.reviewer,
+        "label": args.label,
         "n_reviewed_cases": int(cases.shape[0]),
         "n_reviewed_criteria": int(crit.shape[0]),
         "overlap_cases": ov_cases,
