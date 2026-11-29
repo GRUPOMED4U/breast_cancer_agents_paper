@@ -32,6 +32,20 @@ The never-sampled cases get their codes (R37–R70) and responses **once**, in `
 
 In the analysis, keep in mind that answers on the calibration cases are not independent, because they were discussed jointly in training. `assignments_oncologista_<n>_parte2.csv` records where each part-2 case came from.
 
+## Analysing completed workbooks
+
+Put the completed workbooks in `validation/output/completed/` (gitignored), then:
+
+```bash
+.venv/Scripts/python.exe validation/analyze_review.py --label oncologista_1
+```
+
+The script reads the answers back through the hidden item ids, joins them with the answer keys and writes `validation/output/analysis/<label>/`: `report.md` (the tables), `comments.md` (free text), `criteria.csv`, `criteria_flagged.csv`, `topup.csv`, `cases.csv` and the figures (`judge_vs_oncologist_paper.{png,pdf}` is the paper figure). It assumes one reviewer, so the oncologist's labels are the reference standard. CIs come from a cluster bootstrap over cases (2,000 resamples). A case is included only if its holistic rating and every criterion row are answered. Calibration cases are excluded by default, because they were discussed jointly in training; `--include-calibration` keeps them. Pass `--workbooks` to analyse a subset of workbooks (for example, part 1 only).
+
+Besides the rubric audit and judge-vs-oncologist agreement, the report tests whether agreement differs across stages (permutation of stage labels, 5,000 shuffles) and decomposes the mean judge − oncologist score gap into positive and negative criteria. It also compares judge misses on positive criteria that name a specific drug, dose, duration or regimen with the remaining criteria. That classification is a post-hoc keyword match (`SPECIFIC_RE`).
+
+`--negative-polarity` sets how "Sim" on a negative criterion is read. Oncologist 1 confirmed they answered negative criteria the opposite way to the instructions: "Sim" meant "the response avoids the undesirable action". The default (`inverted`) flips those labels, so "met" always means the response does what the criterion describes. Use `as_instructed` for a reviewer who followed the written instructions. `judge_disagreements.csv` lists every criterion where the judge and the oncologist disagree.
+
 ## Design choices (see #14)
 
 - **Allocation:** in each stage, 3 cases are shared by both oncologists, 3 go only to oncologist 1 and 3 only to oncologist 2. That gives 36 distinct cases and 24 per oncologist. Two calibration cases are drawn from outside the sample. Stage 0 / DCIS cases (prompt_ids 5, 7, 8) are excluded until #12 is resolved. `--per-group 2` gives the reduced design.
